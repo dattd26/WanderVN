@@ -41,7 +41,7 @@ export const HotelMapPreview: React.FC<HotelMapPreviewProps> = ({ center, hotels
       className="w-full h-full"
       style={{ pointerEvents: 'none', background: '#f1ede8' }}
     >
-      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+      <TileLayer url="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}" />
       {validHotels.map((h) => (
         <CircleMarker
           key={h.id}
