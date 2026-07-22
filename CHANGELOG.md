@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
+### Fixed
+- **Lỗi không hiển thị marker khách sạn trên bản đồ (Missing Coordinates in Search Stored Procedure)**: Khắc phục lỗi các marker khách sạn không xuất hiện trên bản đồ tìm kiếm do Stored Procedure trả về tọa độ trống (`null` cho `Latitude` và `Longitude`).
+  - **Why it changed**: Stored Procedure `sp_SearchHotels` khi SELECT danh sách khách sạn đã bỏ quên việc lấy các trường `Latitude` và `Longitude` từ bảng `Hotels`, dẫn đến kết quả trả về cho Frontend luôn có tọa độ `null` và bị loại bỏ khỏi danh sách marker của Leaflet.
+  - **Affected files**:
+    - Database: [009_Update_SearchHotels_StoredProcedure_Add_Coordinates.sql](file:///home/ducdat/IT/CNPM/LT-Web-ASP.Net-Core/WanderVN/Database/Migrations/009_Update_SearchHotels_StoredProcedure_Add_Coordinates.sql)
+  - **What changed**: Thêm `h.Latitude` và `h.Longitude` vào mệnh đề SELECT của Stored Procedure `sp_SearchHotels` để truyền dữ liệu tọa độ đầy đủ về cho DTO kết quả tìm kiếm ở backend và hiển thị chính xác các marker giá phòng trên bản đồ.
+
 ### Changed
 - **Thay đổi Map Tile Layer sang Google Maps**: Chuyển đổi bản đồ nền trong toàn bộ dự án từ OpenStreetMap sang Google Maps hoàn toàn miễn phí mà không cần API Key, giúp giao diện bản đồ tìm kiếm và đăng ký cơ sở đồng nhất và cao cấp hơn.
   - **Why it changed**: Người dùng ưa thích và quen thuộc với phong cách thiết kế, đường xá và địa danh của Google Maps hơn so với OpenStreetMap, giúp tăng tính thẩm mỹ cao cấp (premium aesthetics) cho ứng dụng du lịch.
