@@ -18,7 +18,7 @@ export const Navbar: React.FC = () => {
   const userEmail = email || '';
 
   // thanh điều hướng có trong suốt
-  const isTransparent = !isScrolled && location.pathname === '/' && !isMobileMenuOpen;
+  const isTransparent = !isScrolled && (location.pathname === '/' || location.pathname === '/login' || location.pathname === '/register') && !isMobileMenuOpen;
 
   // Khi cuộn trang qua 50px, thanh navbar sẽ đổi sang màu nền mờ nhòe kính mờ sang trọng
   useEffect(() => {
@@ -63,15 +63,14 @@ export const Navbar: React.FC = () => {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ease-in-out ${
-        isMobileMenuOpen
-          ? 'bg-background border-b border-surface-variant/20 py-5 lg:py-6 shadow-sm'
-          : isScrolled
-            ? 'bg-background/90 backdrop-blur-lg border-b border-surface-variant/20 py-5 lg:py-6 shadow-sm'
-            : location.pathname !== '/'
-              ? 'bg-background/95 backdrop-blur-md border-b border-surface-variant/40 py-6 lg:py-8 shadow-sm'
-              : 'bg-transparent py-8 lg:py-10'
-      }`}
+      className={`fixed top-0 w-full z-50 transition-all duration-500 ease-in-out ${isMobileMenuOpen
+        ? 'bg-background border-b border-surface-variant/20 py-5 lg:py-6 shadow-sm'
+        : isScrolled
+          ? 'bg-background/90 backdrop-blur-lg border-b border-surface-variant/20 py-5 lg:py-6 shadow-sm'
+          : (location.pathname !== '/' && location.pathname !== '/login' && location.pathname !== '/register')
+            ? 'bg-background/95 backdrop-blur-md border-b border-surface-variant/40 py-6 lg:py-8 shadow-sm'
+            : 'bg-transparent py-8 lg:py-10'
+        }`}
     >
       <div className="flex justify-between items-center px-margin-mobile lg:px-12 xl:px-16 w-full max-w-[1440px] mx-auto relative">
         {/* Brand Logo - Logo thương hiệu kết hợp biểu tượng khách sạn cổ điển */}
@@ -155,8 +154,8 @@ export const Navbar: React.FC = () => {
               <button
                 onClick={() => navigate('/stays')}
                 className={`font-medium text-[13px] xl:text-[14px] tracking-widest px-6 py-2.5 rounded transition-all duration-300 uppercase border ${isTransparent
-                    ? 'bg-white text-secondary border-white hover:bg-gray-100 shadow-md'
-                    : 'text-secondary border-secondary hover:bg-secondary hover:text-white'
+                  ? 'bg-white text-secondary border-white hover:bg-gray-100 shadow-md'
+                  : 'text-secondary border-secondary hover:bg-secondary hover:text-white'
                   }`}
               >
                 Đặt phòng ngay

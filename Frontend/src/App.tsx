@@ -11,7 +11,6 @@ import { HotelCheckout } from './pages/client/HotelCheckout';
 import { VNPayReturn } from './pages/client/VNPayReturn';
 import { ZaloPayReturn } from './pages/client/ZaloPayReturn';
 import { LoginPage } from './pages/auth/LoginPage';
-import { RegisterPage } from './pages/auth/RegisterPage';
 import { VerifyEmailPage } from './pages/auth/VerifyEmailPage';
 import { PartnerOnboarding } from './pages/partner/PartnerOnboarding';
 import { PartnerDashboard } from './pages/partner/PartnerDashboard';
@@ -60,7 +59,7 @@ function AppLayout() {
           <Route path="/payment/vnpay-return" element={<VNPayReturn />} />
           <Route path="/payment/zalopay-return" element={<ZaloPayReturn />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/register" element={<LoginPage />} />
           <Route path="/verify-email" element={<VerifyEmailPage />} />
           <Route path="/access-denied" element={<AccessDenied />} />
           <Route path="/booking-history" element={<BookingHistory />} />
