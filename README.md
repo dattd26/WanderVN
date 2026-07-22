@@ -130,6 +130,14 @@ npm run dev
 ```
 * Trang web chạy tại địa chỉ mặc định: `http://localhost:5173`
 
+### 4. Tài Khoản Demo
+
+| Vai trò (Role) | Email đăng nhập | Mật khẩu (Password) | Phạm vi chức năng & Quyền hạn |
+| :--- | :--- | :--- | :--- |
+| **Quản trị viên (Admin)** | `admin@wandervn.com` | `az0777541112@` | Quản lý người dùng, phê duyệt đối tác, đối soát tài chính & duyệt đợt chi trả (Payout Batches). |
+| **Đối tác (Partner)** | `partner-test@gmail.com` | `az0777541112@` | Quản lý cơ sở lưu trú (thêm/sửa), cấu hình hạng phòng, giá bán, theo dõi doanh thu (Partner Dashboard). |
+| **Khách hàng (Customer)** | `dattd0511@gmail.com` | `123456` | Tìm kiếm, xem thông tin khách sạn/phòng trống, tìm chuyến bay real-time, đặt phòng/đặt vé, thanh toán trực tuyến qua VNPay/ZaloPay. |
+
 ---
 
 ## 🛡️ Triển Khai & CI/CD
