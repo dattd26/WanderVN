@@ -13,21 +13,11 @@ export const LoginPage: React.FC = () => {
   const initialRoleParam = searchParams.get('role');
   const defaultRole = initialRoleParam === 'Partner' ? 'Partner' : 'Customer';
 
-  // Xác định tab hiện tại dựa vào đường dẫn URL (/register hoặc /login)
-  const isRegisterPath = location.pathname === '/register';
-  const [activeTab, setActiveTab] = useState<'login' | 'register'>(isRegisterPath ? 'register' : 'login');
+  // set active tab base on location path
+  const activeTab = location.pathname === '/register' ? 'register' : 'login';
 
-  // Đồng bộ tab khi URL thay đổi
-  useEffect(() => {
-    if (location.pathname === '/register') {
-      setActiveTab('register');
-    } else if (location.pathname === '/login') {
-      setActiveTab('login');
-    }
-  }, [location.pathname]);
 
   const handleTabChange = (tab: 'login' | 'register') => {
-    setActiveTab(tab);
     setErrors({});
     const searchStr = searchParams.toString();
     navigate(`/${tab}${searchStr ? `?${searchStr}` : ''}`);
@@ -292,22 +282,20 @@ export const LoginPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleTabChange('login')}
-              className={`flex-1 pb-3 text-xs font-semibold uppercase tracking-wider transition-all duration-300 border-b-2 -mb-[1px] ${
-                activeTab === 'login'
+              className={`flex-1 pb-3 text-xs font-semibold uppercase tracking-wider transition-all duration-300 border-b-2 -mb-[1px] ${activeTab === 'login'
                   ? 'border-secondary text-secondary font-bold'
                   : 'border-transparent text-on-surface-variant hover:text-primary'
-              }`}
+                }`}
             >
               Đăng nhập
             </button>
             <button
               type="button"
               onClick={() => handleTabChange('register')}
-              className={`flex-1 pb-3 text-xs font-semibold uppercase tracking-wider transition-all duration-300 border-b-2 -mb-[1px] ${
-                activeTab === 'register'
+              className={`flex-1 pb-3 text-xs font-semibold uppercase tracking-wider transition-all duration-300 border-b-2 -mb-[1px] ${activeTab === 'register'
                   ? 'border-secondary text-secondary font-bold'
                   : 'border-transparent text-on-surface-variant hover:text-primary'
-              }`}
+                }`}
             >
               Đăng ký
             </button>
