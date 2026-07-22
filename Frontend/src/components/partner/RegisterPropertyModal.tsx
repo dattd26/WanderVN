@@ -573,8 +573,8 @@ export const RegisterPropertyModal: React.FC<RegisterPropertyModalProps> = ({
                       className="w-full h-full"
                     >
                       <TileLayer
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        attribution='&copy; Google Maps'
+                        url="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}"
                       />
                       <Marker position={[newHotelForm.latitude, newHotelForm.longitude]} icon={partnerPinIcon} />
                       <FlyToLocation lat={newHotelForm.latitude} lng={newHotelForm.longitude} />

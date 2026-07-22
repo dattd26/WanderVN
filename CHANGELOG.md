@@ -3,7 +3,19 @@
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
+### Fixed
+- **Lỗi không hiển thị marker khách sạn trên bản đồ (Missing Coordinates in Search Stored Procedure)**: Khắc phục lỗi các marker khách sạn không xuất hiện trên bản đồ tìm kiếm do Stored Procedure trả về tọa độ trống (`null` cho `Latitude` và `Longitude`).
+  - **Why it changed**: Stored Procedure `sp_SearchHotels` khi SELECT danh sách khách sạn đã bỏ quên việc lấy các trường `Latitude` và `Longitude` từ bảng `Hotels`, dẫn đến kết quả trả về cho Frontend luôn có tọa độ `null` và bị loại bỏ khỏi danh sách marker của Leaflet.
+  - **Affected files**:
+    - Database: [009_Update_SearchHotels_StoredProcedure_Add_Coordinates.sql](file:///home/ducdat/IT/CNPM/LT-Web-ASP.Net-Core/WanderVN/Database/Migrations/009_Update_SearchHotels_StoredProcedure_Add_Coordinates.sql)
+  - **What changed**: Thêm `h.Latitude` và `h.Longitude` vào mệnh đề SELECT của Stored Procedure `sp_SearchHotels` để truyền dữ liệu tọa độ đầy đủ về cho DTO kết quả tìm kiếm ở backend và hiển thị chính xác các marker giá phòng trên bản đồ.
+
 ### Changed
+- **Thay đổi Map Tile Layer sang Google Maps**: Chuyển đổi bản đồ nền trong toàn bộ dự án từ OpenStreetMap sang Google Maps hoàn toàn miễn phí mà không cần API Key, giúp giao diện bản đồ tìm kiếm và đăng ký cơ sở đồng nhất và cao cấp hơn.
+  - **Why it changed**: Người dùng ưa thích và quen thuộc với phong cách thiết kế, đường xá và địa danh của Google Maps hơn so với OpenStreetMap, giúp tăng tính thẩm mỹ cao cấp (premium aesthetics) cho ứng dụng du lịch.
+  - **Affected files**:
+    - Frontend: [HotelMap.tsx](file:///home/ducdat/IT/CNPM/LT-Web-ASP.Net-Core/WanderVN/Frontend/src/components/client/HotelMap.tsx), [HotelMapPreview.tsx](file:///home/ducdat/IT/CNPM/LT-Web-ASP.Net-Core/WanderVN/Frontend/src/components/client/HotelMapPreview.tsx), [PropertyInfoStep.tsx](file:///home/ducdat/IT/CNPM/LT-Web-ASP.Net-Core/WanderVN/Frontend/src/components/partner/steps/PropertyInfoStep.tsx), [RegisterPropertyModal.tsx](file:///home/ducdat/IT/CNPM/LT-Web-ASP.Net-Core/WanderVN/Frontend/src/components/partner/RegisterPropertyModal.tsx)
+  - **What changed**: Thay đổi đường dẫn ảnh bản đồ `TileLayer` từ OpenStreetMap (`https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png`) sang máy chủ Google Maps (`https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}`) trên cả 4 component hiển thị bản đồ của khách hàng và đối tác.
 - **Admin Payout Details Modal & VietQR Modal Style Alignment**: Thay thế browser `alert` thô sơ bằng modal `PayoutDetailModal` trực quan, đồng thời đồng bộ hóa màu sắc cho cả `PayoutDetailModal` và `VietQRModal` theo chuẩn thiết kế Admin Portal.
   - **Why it changed**: 
     1. Cải thiện trải nghiệm người dùng (UX) của Admin khi xem chi tiết các khoản chi trả trong trang quản trị tài chính, thay thế popup mặc định của trình duyệt bằng giao diện đồng bộ với phong cách thiết kế chung.
